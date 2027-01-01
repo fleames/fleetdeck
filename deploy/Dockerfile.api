@@ -23,7 +23,7 @@ RUN go mod download
 COPY apps/rmm-agent/ ./
 RUN CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags="-s -w" -o /windows-amd64.exe ./cmd/fleetdeck-rmm
 
-FROM alpine:3.21
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata
 WORKDIR /app
 COPY --from=apibuild /fleetdeck-api /app/fleetdeck-api
